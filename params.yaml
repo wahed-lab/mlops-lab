@@ -1,0 +1,6 @@
+preprocess:
+  scaler: standard
+  test_size: 0.2
+
+train:
+  n_estimators: 100
