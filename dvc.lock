@@ -1,7 +1,7 @@
 schema: '2.0'
 stages:
   preprocess:
-    cmd: python src/preprocess.py
+    cmd: python src/preprocess.py --scaler standard --test-size 0.2
     deps:
     - path: data/raw/dataset.csv
       hash: md5
@@ -9,8 +9,8 @@ stages:
       size: 121955
     - path: src/preprocess.py
       hash: md5
-      md5: 63c188c99a03fe38e0d24f74169a9de2
-      size: 1914
+      md5: 549697aaec32d1fd9f45875c13fda3a0
+      size: 1840
     params:
       params.yaml:
         preprocess.scaler: standard
@@ -22,7 +22,7 @@ stages:
       size: 339893
       nfiles: 2
   train:
-    cmd: python src/train.py
+    cmd: python src/train.py --n-estimators 100
     deps:
     - path: data/processed
       hash: md5
@@ -31,8 +31,8 @@ stages:
       nfiles: 2
     - path: src/train.py
       hash: md5
-      md5: fca519e353c7396300fcb4b1ad9d27ff
-      size: 1537
+      md5: 7e0462114e639974e54a4727ab5054fc
+      size: 1478
     params:
       params.yaml:
         train.n_estimators: 100
