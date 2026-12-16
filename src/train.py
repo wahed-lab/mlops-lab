@@ -8,7 +8,8 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import (
     accuracy_score,
     precision_score,
-    recall_score
+    recall_score,
+    f1_score,
 )
 
 p = argparse.ArgumentParser()
@@ -45,6 +46,7 @@ metrics = {
     "accuracy": round(accuracy_score(y_te, pred), 4),
     "precision": round(precision_score(y_te, pred), 4),
     "recall": round(recall_score(y_te, pred), 4),
+    "f1":round(f1_score(y_te,pred),4),
 }
 
 # Save the trained model
